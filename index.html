@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Science Quest Little Lab adalah game kuis edukasi ilmu pengetahuan alam.">
+    <title>Science Quest — Little Lab</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Science Quest Little Lab">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>little <strong>lab</strong></span>
+            </a>
+            <span class="topbar-label">SCIENCE QUEST</span>
+        </header>
+
+        <!-- HALAMAN UTAMA -->
+        <section id="home" class="screen active" aria-labelledby="homeTitle">
+            <div class="hero-decoration decoration-one" aria-hidden="true">✳</div>
+            <div class="hero-decoration decoration-two" aria-hidden="true">✦</div>
+            <div class="hero-content">
+                <p class="eyebrow">A LITTLE ADVENTURE IN SCIENCE</p>
+                <div class="hero-icon" aria-hidden="true">
+                    <span class="flask">⚗</span>
+                    <span class="spark spark-a">✦</span>
+                    <span class="spark spark-b">·</span>
+                </div>
+                <h1 id="homeTitle">Science <span>Quest</span></h1>
+                <p class="hero-subtitle">Little Lab</p>
+                <p class="hero-description">
+                    Explore the world around you, discover something new,
+                    and learn science one question at a time.
+                </p>
+                <div class="hero-actions">
+                    <button id="startBtn" class="button button-primary">
+                        Start Game <span aria-hidden="true">→</span>
+                    </button>
+                    <button id="instructionBtn" class="button button-secondary">
+                        How to Play
+                    </button>
+                </div>
+                <p class="tiny-note">10 QUESTIONS <span>·</span> 10 POINTS EACH</p>
+            </div>
+            <div class="home-footer">LEARN SOMETHING WONDERFUL TODAY</div>
+        </section>
+
+        <!-- HALAMAN INSTRUKSI -->
+        <section id="instructions" class="screen" aria-labelledby="instructionTitle" hidden>
+            <div class="section-heading">
+                <p class="eyebrow">BEFORE YOU BEGIN</p>
+                <h2 id="instructionTitle">How to <span>Play?</span></h2>
+                <p>Simple steps, curious mind. You are ready to go!</p>
+            </div>
+            <div class="instruction-list">
+                <article class="instruction-item">
+                    <span class="step-number">01</span>
+                    <div><h3>Read the question</h3><p>Perhatikan pertanyaan tentang ilmu pengetahuan alam.</p></div>
+                </article>
+                <article class="instruction-item">
+                    <span class="step-number">02</span>
+                    <div><h3>Choose your answer</h3><p>Pilih satu jawaban yang menurutmu paling tepat.</p></div>
+                </article>
+                <article class="instruction-item">
+                    <span class="step-number">03</span>
+                    <div><h3>Collect your points</h3><p>Jawaban benar mendapat 10 poin. Jawaban salah mendapat 0 poin.</p></div>
+                </article>
+                <article class="instruction-item">
+                    <span class="step-number">04</span>
+                    <div><h3>Finish all questions</h3><p>Selesaikan 10 pertanyaan untuk melihat hasil akhirmu.</p></div>
+                </article>
+            </div>
+            <div class="page-actions">
+                <button id="backBtn" class="button button-secondary">Back</button>
+                <button id="playBtn" class="button button-primary">Let's Play <span aria-hidden="true">→</span></button>
+            </div>
+        </section>
+
+        <!-- HALAMAN PERMAINAN -->
+        <section id="game" class="screen" aria-labelledby="question" hidden>
+            <div class="game-topline">
+                <span class="eyebrow">YOUR SCIENCE JOURNEY</span>
+                <div class="score-pill"><span aria-hidden="true">✦</span> <span id="score">0</span> pts</div>
+            </div>
+            <div class="progress-meta">
+                <span id="questionNumber">QUESTION 1 / 10</span>
+                <span id="progressText">0% completed</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Progress pertanyaan" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressTrack">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+            <div class="question-card">
+                <div class="question-tag"><span aria-hidden="true">✧</span> THINK & DISCOVER</div>
+                <h2 id="question">Pertanyaan akan muncul di sini.</h2>
+                <p class="answer-hint">Pilih satu jawaban di bawah ini.</p>
+                <div id="answers" class="answers"></div>
+                <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+            </div>
+            <div class="game-bottom">
+                <span class="small-brand">SCIENCE QUEST <span>·</span> LITTLE LAB</span>
+                <button id="nextBtn" class="button button-primary" disabled>
+                    Next Question <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- HALAMAN HASIL AKHIR -->
+        <section id="result" class="screen" aria-labelledby="resultTitle" hidden>
+            <div class="result-decoration" aria-hidden="true">✦</div>
+            <p class="eyebrow">YOUR JOURNEY IS COMPLETE</p>
+            <div class="result-medal" aria-hidden="true">✧</div>
+            <h2 id="resultTitle">Well <span>Done!</span></h2>
+            <p class="result-description">You did a wonderful job exploring the world of science.</p>
+            <div class="result-card">
+                <p class="result-label">YOUR FINAL SCORE</p>
+                <p class="final-score"><span id="finalScore">0</span><small>/ 100</small></p>
+                <p id="resultMessage" class="result-message">Keep learning and stay curious!</p>
+            </div>
+            <button id="restartBtn" class="button button-primary result-button">
+                Play Again <span aria-hidden="true">↻</span>
+            </button>
+            <p class="tiny-note">THANK YOU FOR PLAYING, LITTLE SCIENTIST</p>
+        </section>
+
+        <footer class="site-footer">MADE FOR CURIOUS MINDS <span>✦</span></footer>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
